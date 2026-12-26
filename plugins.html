@@ -1,18 +1,52 @@
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<title>Plugins</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Descarga de plugins de audio recomendados por Leonardo Iguchi." />
+  <title>Plugins - Leonardo Iguchi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-<a href="https://drive.google.com/uc?id=1vdLhIdIWw4b8-DORcTK1KMmP5qRMC8A2&export=download">Waves</a>
-<a href="https://drive.google.com/uc?id=114axoDCOfZiSlkwHWgkp-ao4tagJQImX&export=download">Voxengo</a>
-<a href="https://drive.google.com/uc?id=1UJHTMhRWTZl-p5HzL66gQZI1BMo8dptl&export=download">Valhalla</a>
-<a href="https://drive.google.com/uc?id=1MyD9jZSW1_KOyQ-tB-PjxAx_cXTE36Th&export=download">Fab Filter</a>
-<a href="https://drive.google.com/uc?id=1sNSoNVCc2V7xBvhmFoYN0hdwAnrytrIC&export=download">Kontakt</a>
-<a href="https://drive.google.com/uc?id=1xVkVB8E0cBgLaUV_F2kBDuctLooPqFTv&export=download">Autotune<a>
-<a href="https://drive.google.com/uc?id=10T8sCWghECW_0liFo9cBApeDIaCnbs4Q&export=download">Avox</a>
-<a href="https://drive.google.com/uc?id=1VNzEBAQyboAcXoLktpNwOY5iUq1SUoB0&export=download">Melodyne</a>
-<a href="https://drive.google.com/uc?id=1XpQcL8-wZlu9BudU6Erf_0mzEFD420-q&export=download">Guitar rigt</a>
-<a href="https://drive.google.com/uc?id=1h9LxmaiftrfnOcpGUfRXf-kRlBD7AllZ&export=download">EzBass</a>
-<a href="https://drive.google.com/uc?id=133UL2BKwlxXkINhEYx2DjnR9yb-BaMCi&export=download">EzKeys</a>
-<a href="https://dl.arturia.net/products/mccu/soft/MIDI_Control_Center__1_21_1_209.exe">Arturia Midi Control Center</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Leonardo Iguchi</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="software/index.html">Programas</a>
+        <a href="radios/index.html">Radios</a>
+        <a href="plugins.html" class="active">Plugins</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Plugins</h2>
+      <div class="link-grid">
+        <a class="btn" href="https://drive.google.com/uc?id=1vdLhIdIWw4b8-DORcTK1KMmP5qRMC8A2&export=download">Waves</a>
+        <a class="btn" href="https://drive.google.com/uc?id=114axoDCOfZiSlkwHWgkp-ao4tagJQImX&export=download">Voxengo</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1UJHTMhRWTZl-p5HzL66gQZI1BMo8dptl&export=download">Valhalla</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1MyD9jZSW1_KOyQ-tB-PjxAx_cXTE36Th&export=download">Fab Filter</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1sNSoNVCc2V7xBvhmFoYN0hdwAnrytrIC&export=download">Kontakt</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1xVkVB8E0cBgLaUV_F2kBDuctLooPqFTv&export=download">Autotune</a>
+        <a class="btn" href="https://drive.google.com/uc?id=10T8sCWghECW_0liFo9cBApeDIaCnbs4Q&export=download">Avox</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1VNzEBAQyboAcXoLktpNwOY5iUq1SUoB0&export=download">Melodyne</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1XpQcL8-wZlu9BudU6Erf_0mzEFD420-q&export=download">Guitar Rig</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1h9LxmaiftrfnOcpGUfRXf-kRlBD7AllZ&export=download">EzBass</a>
+        <a class="btn" href="https://drive.google.com/uc?id=133UL2BKwlxXkINhEYx2DjnR9yb-BaMCi&export=download">EzKeys</a>
+        <a class="btn" href="https://dl.arturia.net/products/mccu/soft/MIDI_Control_Center__1_21_1_209.exe">Arturia Midi Control Center</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Leonardo Iguchi &copy; <span id="anio-actual"></span>
+  </footer>
+
+  <script>
+    document.getElementById("anio-actual").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

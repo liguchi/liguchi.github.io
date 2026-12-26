@@ -1,6 +1,42 @@
-<html>
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<title>Contacto</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto - Leonardo Iguchi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-<a href="http://www.facebook.com/liguchi">Contactame en Facebook</a>
-<a href="http://www.twitter.com/liguchi">Seguime en twitter </a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Leonardo Iguchi</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="software/index.html">Programas</a>
+        <a href="radios/index.html">Radios</a>
+        <a href="plugins.html">Plugins</a>
+        <a href="contacto.html" class="active">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Contacto</h2>
+      <div class="link-grid">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send/?phone=5491121935737" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
+        <a class="btn" href="https://www.facebook.com/liguchi" target="_blank" rel="noopener noreferrer">Contactame en Facebook</a>
+        <a class="btn" href="https://www.twitter.com/liguchi" target="_blank" rel="noopener noreferrer">Seguime en Twitter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Leonardo Iguchi &copy; <span id="anio-actual"></span>
+  </footer>
+
+  <script>
+    document.getElementById("anio-actual").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

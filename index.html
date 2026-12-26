@@ -1,36 +1,126 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<title>Leonardo Iguchi Página Personal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leonardo Iguchi - Página Personal</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<script>
-var meses = new Array ("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
-var diasSemana = new Array("Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado");
-var f=new Date();
-document.write(diasSemana[f.getDay()] + ", " + f.getDate() + " de " + meses[f.getMonth()] + " de " + f.getFullYear());
-</script> 
-<h1>Menú</h1>
-<a href="software/index.html">Programas</a>
-<h2>Radio en vivo y mas</h2>
-<script type="text/javascript">
-document.oncontextmenu = function(){return false;}
-</script>
-<audio autoplay="false" volume="0.0" ontimeupdate="document.getElementById('progress1').innerHTML=calcular(this.currentTime)+'/'+calcular(this.duration);" id="reproductor1">
-<source src="http://stream.zeno.fm/76c6w5up8k8uv" type="audio/mpeg">
-</audio>
-<button onclick="document.getElementById('reproductor1').play();">Reproducir</button>
-<button onclick="document.getElementById('reproductor1').pause();">Pausar</button>
-<button onclick="document.getElementById('reproductor1').volume+=0.09;">Subir volumen</button>
-<button onclick="document.getElementById('reproductor1').volume-=0.09;">Bajar volumen</button>
-<button onclick="document.getElementById('reproductor1').muted=true;">Silenciar</button>
-<button onclick="document.getElementById('reproductor1').muted=false;">Quitar silencio</button></p>
-<a href="radios/index.html">Radios</a>
-Agradecemos a Eduardo petrini, por ceder el código fuente del Sitio audiocanales para hoy contar con este recurso disponible para todos.
-<h3>Contacto</h3>
-<a href="https://api.whatsapp.com/send/?phone=5491121935737">Contactar por Whatsapp</a>
-<a href="http://www.facebook.com/liguchi">Contactame en Facebook</a>
-<a href="http://www.twitter.com/liguchi">Seguime en twitter </a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Leonardo Iguchi</a>
+      <nav>
+        <a href="index.html" class="active">Inicio</a>
+        <a href="software/index.html">Programas</a>
+        <a href="radios/index.html">Radios</a>
+        <a href="plugins.html">Plugins</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p id="fecha-actual" class="date-banner"></p>
+
+    <section class="card">
+      <h2>Menú</h2>
+      <div class="link-grid">
+        <a class="btn btn-primary" href="software/index.html">Programas</a>
+        <a class="btn" href="radios/index.html">Radios</a>
+        <a class="btn" href="plugins.html">Plugins</a>
+        <a class="btn" href="reaper.html">Reaper</a>
+        <a class="btn" href="radmin.html">Radmin</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Radio en vivo y más</h2>
+      <audio id="reproductor1" preload="none">
+        <source src="https://stream.zeno.fm/76c6w5up8k8uv" type="audio/mpeg" />
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+
+      <div class="player-status">
+        <span>Estado: <strong id="estado-radio">Pausado</strong></span>
+        <span>Volumen: <strong id="volumen-radio">100%</strong></span>
+      </div>
+
+      <div class="player-controls">
+        <button class="btn btn-primary" type="button" onclick="playRadio()">Reproducir</button>
+        <button class="btn" type="button" onclick="pauseRadio()">Pausar</button>
+        <button class="btn" type="button" onclick="changeVolume(0.1)">Subir volumen</button>
+        <button class="btn" type="button" onclick="changeVolume(-0.1)">Bajar volumen</button>
+        <button class="btn" type="button" onclick="toggleMute(true)">Silenciar</button>
+        <button class="btn" type="button" onclick="toggleMute(false)">Quitar silencio</button>
+      </div>
+
+      <a class="btn" href="radios/index.html">Ir a Radios</a>
+      <p class="note">
+        Agradecemos a Eduardo Petrini por ceder el código fuente del sitio Audiocanales para hoy contar con este recurso disponible para todos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>Contacto</h3>
+      <div class="link-grid">
+        <a class="btn" href="https://api.whatsapp.com/send/?phone=5491121935737" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
+        <a class="btn" href="https://www.facebook.com/liguchi" target="_blank" rel="noopener noreferrer">Contactame en Facebook</a>
+        <a class="btn" href="https://www.twitter.com/liguchi" target="_blank" rel="noopener noreferrer">Seguime en Twitter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Leonardo Iguchi &copy; <span id="anio-actual"></span>
+  </footer>
+
+  <script>
+    (function () {
+      var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      var f = new Date();
+      document.getElementById("fecha-actual").textContent =
+        diasSemana[f.getDay()] + ", " + f.getDate() + " de " + meses[f.getMonth()] + " de " + f.getFullYear();
+      document.getElementById("anio-actual").textContent = f.getFullYear();
+    })();
+
+    var audio = document.getElementById("reproductor1");
+    var estadoEl = document.getElementById("estado-radio");
+    var volumenEl = document.getElementById("volumen-radio");
+
+    function updateVolumeDisplay() {
+      volumenEl.textContent = audio.muted ? "Silenciado" : Math.round(audio.volume * 100) + "%";
+    }
+
+    function playRadio() {
+      audio.play().then(function () {
+        estadoEl.textContent = "Reproduciendo";
+      }).catch(function () {
+        estadoEl.textContent = "Error al reproducir";
+      });
+    }
+
+    function pauseRadio() {
+      audio.pause();
+      estadoEl.textContent = "Pausado";
+    }
+
+    function changeVolume(delta) {
+      var next = Math.min(1, Math.max(0, audio.volume + delta));
+      audio.volume = next;
+      if (next > 0 && audio.muted) {
+        audio.muted = false;
+      }
+      updateVolumeDisplay();
+    }
+
+    function toggleMute(mute) {
+      audio.muted = mute;
+      updateVolumeDisplay();
+    }
+
+    updateVolumeDisplay();
+  </script>
 </body>
 </html>

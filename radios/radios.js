@@ -140,9 +140,14 @@
       actions.className = "radio-card-actions";
       const link = document.createElement("a");
       link.className = "radio-open";
-      link.href = station.url;
+      const playerUrl = new URL("/radio-player.html", window.location.origin);
+      playerUrl.searchParams.set("station", station.name);
+      if (/^https?:/.test(station.url)) playerUrl.searchParams.set("stream", station.url);
+      else playerUrl.searchParams.set("page", station.url);
+      link.href = playerUrl.toString();
+      link.target = "_blank";
+      link.rel = "noopener";
       link.textContent = "Escuchar ↗";
-      if (/^https?:/.test(station.url)) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
       const favorite = document.createElement("button");
       favorite.className = "favorite-button";
       const isFavorite = favorites.includes(station.url);

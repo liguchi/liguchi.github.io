@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Reproductor de radio | Leonardo Iguchi</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="radio-player.css">
+  <script src="radio-player.js" defer></script>
+</head>
+<body class="radio-player-page">
+  <main class="standalone-player">
+    <p class="eyebrow">REPRODUCTOR INDEPENDIENTE</p>
+    <div class="standalone-brand"><span class="brand-mark">LI</span><span>Radio online</span></div>
+    <h1 id="station-name">Radio en vivo</h1>
+    <p id="player-status" class="standalone-status" role="status" aria-live="polite">Preparado para conectar</p>
+    <div class="standalone-controls">
+      <button class="btn btn-primary" id="player-play" type="button">▶ Reproducir</button>
+      <button class="btn btn-secondary" id="player-pause" type="button">Ⅱ Pausar</button>
+    </div>
+    <label class="standalone-volume" for="player-volume">Volumen <input id="player-volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <button class="standalone-mute" id="player-mute" type="button" aria-pressed="false">Silenciar</button>
+    <p class="standalone-help">Esta pestaña es independiente del sitio. Podés dejarla abierta y seguir navegando sin interrumpir la transmisión.</p>
+    <audio id="standalone-audio" preload="none"></audio>
+    <iframe id="station-frame" title="Fuente de audio de la emisora" allow="autoplay" hidden></iframe>
+    <noscript>Activá JavaScript para utilizar el reproductor.</noscript>
+  </main>
+</body>
+</html>

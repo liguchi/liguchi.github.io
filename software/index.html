@@ -1,48 +1,97 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programas - Leonardo Iguchi</title>
-  <link rel="stylesheet" href="../styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo de programas de audio, video, accesibilidad, comunicaciones, seguridad y utilidades.">
+  <meta name="theme-color" content="#101827">
+  <title>Programas y utilidades | Leonardo Iguchi</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+  <script src="programas.js" defer></script>
 </head>
 <body>
-  <header>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html">Leonardo Iguchi</a>
-      <nav>
+      <a class="brand" href="../index.html"><span class="brand-mark">LI</span><span>Leonardo Iguchi</span></a>
+      <nav aria-label="Navegación principal">
         <a href="../index.html">Inicio</a>
-        <a href="index.html" class="active">Programas</a>
+        <a href="index.html" class="active" aria-current="page">Programas</a>
         <a href="../radios/index.html">Radios</a>
         <a href="../plugins.html">Plugins</a>
+        <a href="../reaper.html">Reaper</a>
         <a href="../contacto.html">Contacto</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema claro">☀</button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Software de utilidad</h2>
-      <div class="link-grid">
-        <a class="btn" href="media.html">Audio y video</a>
-        <a class="btn" href="Cddvd.html">Programas para DVD y CD</a>
-        <a class="btn" href="Chat.html">Chat, email y comunicaciones</a>
-        <a class="btn" href="Seguridad.html">Seguridad</a>
-        <a class="btn" href="readers.html">Accesibilidad</a>
-        <a class="btn" href="sueltos.html">Software no clasificado</a>
-      </div>
-      <p class="note">
-        Seleccioná una categoría para ver los programas disponibles.
-      </p>
+  <main id="contenido">
+    <section class="program-hero">
+      <p class="eyebrow">BIBLIOTECA DE SOFTWARE</p>
+      <h1>Programas y <span>utilidades.</span></h1>
+      <p>Encontrá herramientas de audio, video, accesibilidad, comunicación, seguridad y uso general. Buscá por nombre o filtrá por categoría.</p>
+      <div class="program-stats"><strong id="program-total">—</strong><span>programas en el catálogo</span></div>
     </section>
+
+    <section class="program-browser" aria-labelledby="catalogo-titulo">
+      <div class="program-toolbar">
+        <label class="program-search">
+          <span aria-hidden="true">⌕</span>
+          <span class="sr-only">Buscar programas</span>
+          <input id="program-search" type="search" placeholder="Buscar un programa..." autocomplete="off">
+        </label>
+        <label class="program-select-label" for="program-sort">Ordenar
+          <select id="program-sort">
+            <option value="name">Nombre (A–Z)</option>
+            <option value="category">Categoría</option>
+          </select>
+        </label>
+      </div>
+      <div class="program-filters" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-chip active" type="button" data-filter="todas" aria-pressed="true">Todos</button>
+        <button class="filter-chip" type="button" data-filter="audio" aria-pressed="false">Audio y video</button>
+        <button class="filter-chip" type="button" data-filter="accesibilidad" aria-pressed="false">Accesibilidad</button>
+        <button class="filter-chip" type="button" data-filter="comunicacion" aria-pressed="false">Comunicación</button>
+        <button class="filter-chip" type="button" data-filter="seguridad" aria-pressed="false">Seguridad</button>
+        <button class="filter-chip" type="button" data-filter="utilidades" aria-pressed="false">Utilidades</button>
+      </div>
+      <div class="program-results-heading">
+        <h2 id="catalogo-titulo">Explorar programas</h2>
+        <p id="program-count" aria-live="polite"></p>
+      </div>
+      <div class="program-grid" id="program-grid"></div>
+      <div class="program-empty" id="program-empty" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>No encontramos programas</h3>
+        <p>Probá con otro término o cambiá la categoría.</p>
+        <button class="btn btn-secondary" id="clear-program-filters" type="button">Limpiar búsqueda</button>
+      </div>
+    </section>
+
+    <section class="section-block legacy-categories" aria-labelledby="archivo-titulo">
+      <div class="section-heading">
+        <div><p class="eyebrow">ARCHIVO ORIGINAL</p><h2 id="archivo-titulo">Más categorías y colecciones</h2></div>
+        <p>Se conservan las páginas anteriores para consultar listados históricos y enlaces adicionales.</p>
+      </div>
+      <div class="legacy-grid">
+        <a class="legacy-card" href="media.html"><strong>Audio y video</strong><span>Reproductores, grabación y edición</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="readers.html"><strong>Lectores de pantalla</strong><span>JAWS, NVDA y recursos relacionados</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="Chat.html"><strong>Comunicaciones</strong><span>Mensajería y videoconferencia</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="Seguridad.html"><strong>Seguridad y mantenimiento</strong><span>Antivirus y utilidades del sistema</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="Cddvd.html"><strong>CD y DVD</strong><span>Grabación y administración de discos</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="sueltos.html"><strong>Utilidades generales</strong><span>Herramientas variadas y descargas</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="Update_MS.html"><strong>Actualizaciones Microsoft</strong><span>Archivo de actualizaciones antiguas</span><span class="card-link">Abrir colección →</span></a>
+        <a class="legacy-card" href="linux.html"><strong>Linux</strong><span>Distribuciones y recursos archivados</span><span class="card-link">Abrir colección →</span></a>
+      </div>
+    </section>
+    <p class="program-disclaimer">Las versiones y los requisitos se muestran únicamente cuando están indicados en la información disponible. Algunos enlaces pertenecen a versiones antiguas o pueden haber dejado de funcionar. Verificá siempre la página oficial antes de instalar.</p>
   </main>
 
-  <footer>
-    Leonardo Iguchi &copy; <span id="anio-actual"></span>
+  <footer class="site-footer">
+    <p>Leonardo Iguchi © <span id="anio-actual"></span></p>
+    <a href="../index.html">Volver al inicio</a>
   </footer>
-
-  <script>
-    document.getElementById("anio-actual").textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>

@@ -3,15 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Asistencia remota con NVDA Remote." />
+  <meta name="description" content="Servicio de asistencia remota mediante NVDA Remote. Soporte a distancia con autorización y clave temporal." />
+  <meta name="theme-color" content="#101820" />
   <title>Asistencia remota - Leonardo Iguchi</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .remote-page{max-width:980px;margin:0 auto}
+    .remote-hero{padding:clamp(1.5rem,5vw,3.2rem);border:1px solid var(--border);border-radius:24px;background:linear-gradient(125deg,var(--surface),color-mix(in srgb,var(--surface-raised) 72%,#155477));box-shadow:var(--shadow)}
+    .remote-kicker{margin:0 0 .65rem;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .remote-hero h1{margin:0 0 .8rem;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.035em}
+    .remote-hero>p:not(.remote-kicker){max-width:720px;color:var(--muted);font-size:1.05rem}
+    .remote-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+    .remote-section{margin-top:1.2rem;padding:clamp(1.1rem,3vw,1.6rem);border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+    .remote-section h2{margin-top:0;font-size:1.35rem}
+    .remote-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .remote-step{padding:1rem;border:1px solid var(--border);border-radius:13px;background:var(--surface-raised)}
+    .remote-step h3{margin:.15rem 0 .55rem;font-size:1.02rem}
+    .remote-step p,.remote-step li{color:var(--muted);font-size:.92rem}
+    .remote-step ol{padding-left:1.2rem}
+    .remote-step li+li{margin-top:.4rem}
+    .remote-label{display:inline-block;margin-bottom:.5rem;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .remote-code{display:inline-block;padding:.25rem .55rem;border:1px solid var(--border);border-radius:7px;background:var(--surface-raised);font-family:ui-monospace,monospace;font-weight:700;overflow-wrap:anywhere}
+    .remote-warning{border-left:4px solid #d69b35}
+    .remote-note{margin-bottom:0;color:var(--muted);font-size:.88rem}
+    @media(max-width:680px){.remote-steps{grid-template-columns:1fr}.remote-hero{border-radius:18px}.remote-actions{flex-direction:column}.remote-actions .btn{width:100%;text-align:center}}
+  </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <a class="brand" href="index.html">Leonardo Iguchi</a>
-      <nav>
+      <nav aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
         <a href="software/index.html">Programas</a>
         <a href="radios/index.html">Radios</a>
@@ -21,13 +43,71 @@
     </div>
   </header>
 
-  <main>
-    <p id="fecha-actual" class="date-banner"></p>
+  <main class="remote-page">
+    <section class="remote-hero" aria-labelledby="remote-title">
+      <p class="remote-kicker">Soporte a distancia</p>
+      <h1 id="remote-title">Asistencia remota</h1>
+      <p>Ofrezco ayuda a distancia para resolver consultas y problemas en equipos que utilizan NVDA. La conexión se realiza únicamente cuando coordinamos la asistencia y mediante una clave temporal y privada.</p>
+      <div class="remote-actions">
+        <a class="btn btn-primary" href="contacto.html">Solicitar asistencia</a>
+        <a class="btn" href="https://nvdaremote.com/docs/" target="_blank" rel="noopener noreferrer">Documentación de NVDA Remote</a>
+      </div>
+    </section>
 
-    <section class="card">
-      <h2>Asistencia remota</h2>
-      <div class="link-grid">
-        <a class="btn btn-primary" href="nvdaremote://nvdaremote.com?key=testing&mode=slave">Conectar</a>
+    <section class="remote-section" aria-labelledby="requirements-title">
+      <h2 id="requirements-title">Antes de comenzar</h2>
+      <ul>
+        <li>La persona que recibirá la asistencia debe tener NVDA instalado y el acceso remoto habilitado.</li>
+        <li>Es necesario coordinar primero el horario y confirmar que la persona está frente a su equipo.</li>
+        <li>Utilizaremos un servidor de retransmisión existente: <span class="remote-code">nvdaremote.com</span>.</li>
+        <li>La clave se genera para cada sesión y se comparte únicamente por un canal privado.</li>
+      </ul>
+      <p class="remote-note">La página no inicia conexiones ni genera claves: esos pasos se realizan desde NVDA al momento de coordinar la asistencia.</p>
+    </section>
+
+    <section class="remote-section" aria-labelledby="steps-title">
+      <h2 id="steps-title">Cómo se realiza la conexión</h2>
+      <div class="remote-steps">
+        <article class="remote-step">
+          <span class="remote-label">En el equipo que necesita ayuda</span>
+          <h3>La persona asistida prepara la sesión</h3>
+          <ol>
+            <li>Abrir NVDA y entrar en <strong>Herramientas → Acceso remoto → Conectar</strong> (el nombre puede variar según la versión).</li>
+            <li>Elegir el servidor existente y escribir <span class="remote-code">nvdaremote.com</span>.</li>
+            <li>Seleccionar la opción para <strong>permitir que este equipo sea controlado</strong>.</li>
+            <li>Generar una clave larga y difícil de adivinar.</li>
+            <li>Compartirme el servidor y la clave por privado, después de confirmar la solicitud.</li>
+          </ol>
+        </article>
+        <article class="remote-step">
+          <span class="remote-label">En mi equipo</span>
+          <h3>Me conecto para brindar asistencia</h3>
+          <ol>
+            <li>Abrir NVDA y entrar en <strong>Herramientas → Acceso remoto → Conectar</strong>.</li>
+            <li>Elegir el mismo servidor existente: <span class="remote-code">nvdaremote.com</span>.</li>
+            <li>Seleccionar <strong>controlar otro equipo</strong>.</li>
+            <li>Introducir exactamente la misma clave temporal.</li>
+            <li>Una vez conectados, iniciar el control remoto cuando corresponda.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="remote-section remote-warning" aria-labelledby="security-title">
+      <h2 id="security-title">Privacidad y seguridad</h2>
+      <ul>
+        <li>La conexión se inicia con conocimiento y autorización de la persona asistida.</li>
+        <li>Nunca publiques ni envíes la clave en espacios públicos. La clave funciona como identificador y contraseña de la sesión.</li>
+        <li>No reutilices claves de sesiones anteriores.</li>
+        <li>Al finalizar, detendremos el control remoto y desconectaremos la sesión.</li>
+      </ul>
+    </section>
+
+    <section class="remote-section" aria-labelledby="finish-title">
+      <h2 id="finish-title">¿Necesitás ayuda?</h2>
+      <p>Escribime desde la sección de contacto para coordinar la asistencia. No compartas todavía ninguna clave: la generaremos cuando estemos listos para iniciar la sesión.</p>
+      <div class="remote-actions">
+        <a class="btn btn-primary" href="contacto.html">Ir a contacto</a>
       </div>
     </section>
   </main>
@@ -35,16 +115,8 @@
   <footer>
     Leonardo Iguchi &copy; <span id="anio-actual"></span>
   </footer>
-
   <script>
-    (function () {
-      var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-      var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-      var f = new Date();
-      document.getElementById("fecha-actual").textContent =
-        diasSemana[f.getDay()] + ", " + f.getDate() + " de " + meses[f.getMonth()] + " de " + f.getFullYear();
-      document.getElementById("anio-actual").textContent = f.getFullYear();
-    })();
+    document.getElementById("anio-actual").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

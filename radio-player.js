@@ -10,17 +10,21 @@
   const pause = document.getElementById("player-pause");
   const volume = document.getElementById("player-volume");
   const mute = document.getElementById("player-mute");
-  let frameAudio = null;
+  let frameMedia = null;
   let muted = false;
 
   document.getElementById("station-name").textContent = station;
   const setStatus = message => { status.textContent = message; };
-  const activeAudio = () => {
-    if (!frameAudio && page) {
-      try { frameAudio = frame.contentDocument?.querySelector("audio") || null; }
-      catch { frameAudio = null; }
+  const activeMedia = () => {
+    if (!frameMedia && page) {
+      try {
+        // Las páginas heredadas pueden usar <audio> o <video> (por ejemplo, Video.js/HLS).
+        frameMedia = frame.contentDocument?.querySelector("audio, video") || null;
+      } catch {
+        frameMedia = null;
+      }
     }
-    return frameAudio || audio;
+    return frameMedia || audio;
   };
 
   if (page) {
@@ -31,14 +35,18 @@
       frame.src = safePage.href;
       frame.addEventListener("load", () => {
         try {
-          frameAudio = frame.contentDocument.querySelector("audio");
-          if (frameAudio) {
-            frameAudio.autoplay = false;
-            frameAudio.pause();
-            frameAudio.volume = Number(volume.value);
+          frameMedia = frame.contentDocument.querySelector("audio, video");
+          if (frameMedia) {
+            frameMedia.autoplay = false;
+            frameMedia.pause();
+            frameMedia.volume = Number(volume.value);
             setStatus("Emisora preparada. Presioná Reproducir.");
-          } else setStatus("No se encontró la transmisión en esta página.");
-        } catch { setStatus("No se pudo acceder al reproductor de la emisora."); }
+          } else {
+            setStatus("No se encontró un reproductor de audio o video en esta página.");
+          }
+        } catch {
+          setStatus("No se pudo acceder al reproductor de la emisora.");
+        }
       });
     }
   } else if (stream) {
@@ -49,8 +57,11 @@
   }
 
   play.addEventListener("click", async () => {
-    const target = activeAudio();
-    if (!target) { setStatus("La fuente de audio todavía se está cargando."); return; }
+    const target = activeMedia();
+    if (!target) {
+      setStatus("La fuente de audio todavía se está cargando.");
+      return;
+    }
     try {
       target.volume = Number(volume.value);
       target.muted = muted;
@@ -60,31 +71,35 @@
       setStatus("No se pudo iniciar la transmisión. Puede que la señal no esté disponible.");
     }
   });
+
   pause.addEventListener("click", () => {
-    const target = activeAudio();
+    const target = activeMedia();
     if (target) target.pause();
     setStatus("Pausado");
   });
+
   volume.addEventListener("input", () => {
-    const target = activeAudio();
+    const target = activeMedia();
     if (target) target.volume = Number(volume.value);
   });
+
   mute.addEventListener("click", () => {
     muted = !muted;
-    const target = activeAudio();
+    const target = activeMedia();
     if (target) target.muted = muted;
     mute.textContent = muted ? "Activar sonido" : "Silenciar";
     mute.setAttribute("aria-pressed", String(muted));
   });
 
   const watch = () => {
-    const target = activeAudio();
+    const target = activeMedia();
     if (!target) return;
     target.addEventListener("playing", () => setStatus("Reproduciendo"));
     target.addEventListener("waiting", () => setStatus("Conectando con la emisora…"));
     target.addEventListener("pause", () => setStatus("Pausado"));
     target.addEventListener("error", () => setStatus("Error al conectar con la transmisión."));
   };
+
   if (page) frame.addEventListener("load", watch, { once: true });
   else watch();
 })();

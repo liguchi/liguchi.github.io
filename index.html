@@ -1,126 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leonardo Iguchi - Página Personal</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página personal de Leonardo Iguchi: programas, radios online, plugins y herramientas para Reaper.">
+  <meta name="theme-color" content="#101827">
+  <title>Leonardo Iguchi | Página personal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <header>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">Leonardo Iguchi</a>
-      <nav>
-        <a href="index.html" class="active">Inicio</a>
+      <a class="brand" href="index.html" aria-label="Leonardo Iguchi, inicio">
+        <span class="brand-mark">LI</span>
+        <span>Leonardo Iguchi</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="index.html" class="active" aria-current="page">Inicio</a>
         <a href="software/index.html">Programas</a>
         <a href="radios/index.html">Radios</a>
         <a href="plugins.html">Plugins</a>
+        <a href="reaper.html">Reaper</a>
         <a href="contacto.html">Contacto</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema claro">☀</button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <p id="fecha-actual" class="date-banner"></p>
+  <main id="contenido">
+    <section class="hero">
+      <p class="eyebrow">BIENVENIDO A MI SITIO</p>
+      <h1>Hola, soy <span>Leonardo Iguchi.</span></h1>
+      <p class="hero-copy">Un espacio personal para compartir programas, radios online, herramientas de audio y recursos útiles.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="software/index.html">Explorar programas <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="contacto.html">Ponerse en contacto</a>
+      </div>
+      <p id="fecha-actual" class="date-banner" aria-live="polite"></p>
+    </section>
 
-    <section class="card">
-      <h2>Menú</h2>
-      <div class="link-grid">
-        <a class="btn btn-primary" href="software/index.html">Programas</a>
-        <a class="btn" href="radios/index.html">Radios</a>
-        <a class="btn" href="plugins.html">Plugins</a>
-        <a class="btn" href="reaper.html">Reaper</a>
-        <a class="btn" href="radmin.html">Radmin</a>
+    <section class="section-block" aria-labelledby="explorar-titulo">
+      <div class="section-heading">
+        <div><p class="eyebrow">CONTENIDO</p><h2 id="explorar-titulo">Explorá el sitio</h2></div>
+        <p>Acceso directo a las principales secciones.</p>
+      </div>
+      <div class="feature-grid">
+        <a class="feature-card" href="software/index.html">
+          <span class="feature-icon" aria-hidden="true">▦</span><span class="feature-kicker">CATÁLOGO</span>
+          <h3>Programas</h3><p>Software de audio, video, seguridad, accesibilidad y utilidades.</p><span class="card-link">Ver programas →</span>
+        </a>
+        <a class="feature-card" href="radios/index.html">
+          <span class="feature-icon" aria-hidden="true">♫</span><span class="feature-kicker">EN DIRECTO</span>
+          <h3>Radios online</h3><p>Emisoras AM, FM, musicales y deportivas en un solo lugar.</p><span class="card-link">Escuchar radios →</span>
+        </a>
+        <a class="feature-card" href="plugins.html">
+          <span class="feature-icon" aria-hidden="true">◉</span><span class="feature-kicker">PRODUCCIÓN</span>
+          <h3>Plugins</h3><p>Herramientas y complementos para producción y edición de audio.</p><span class="card-link">Ver plugins →</span>
+        </a>
+        <a class="feature-card" href="reaper.html">
+          <span class="feature-icon" aria-hidden="true">♫</span><span class="feature-kicker">AUDIO</span>
+          <h3>Reaper y herramientas</h3><p>Descargas, extensiones y recursos relacionados con Reaper.</p><span class="card-link">Ver recursos →</span>
+        </a>
+        <a class="feature-card" href="radmin.html">
+          <span class="feature-icon" aria-hidden="true">⌘</span><span class="feature-kicker">ASISTENCIA</span>
+          <h3>Asistencia remota</h3><p>Acceso a la herramienta de asistencia remota.</p><span class="card-link">Acceder →</span>
+        </a>
+        <a class="feature-card" href="contacto.html">
+          <span class="feature-icon" aria-hidden="true">✉</span><span class="feature-kicker">CONTACTO</span>
+          <h3>Redes y contacto</h3><p>Encontrá los medios para comunicarte conmigo.</p><span class="card-link">Contactar →</span>
+        </a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Radio en vivo y más</h2>
-      <audio id="reproductor1" preload="none">
-        <source src="https://stream.zeno.fm/76c6w5up8k8uv" type="audio/mpeg" />
-        Tu navegador no soporta el elemento de audio.
-      </audio>
-
-      <div class="player-status">
-        <span>Estado: <strong id="estado-radio">Pausado</strong></span>
-        <span>Volumen: <strong id="volumen-radio">100%</strong></span>
+    <section class="section-block" aria-labelledby="radio-titulo">
+      <div class="section-heading">
+        <div><p class="eyebrow">REPRODUCTOR</p><h2 id="radio-titulo">Radio en vivo</h2></div>
+        <a class="text-link" href="radios/index.html">Todas las emisoras →</a>
       </div>
-
-      <div class="player-controls">
-        <button class="btn btn-primary" type="button" onclick="playRadio()">Reproducir</button>
-        <button class="btn" type="button" onclick="pauseRadio()">Pausar</button>
-        <button class="btn" type="button" onclick="changeVolume(0.1)">Subir volumen</button>
-        <button class="btn" type="button" onclick="changeVolume(-0.1)">Bajar volumen</button>
-        <button class="btn" type="button" onclick="toggleMute(true)">Silenciar</button>
-        <button class="btn" type="button" onclick="toggleMute(false)">Quitar silencio</button>
+      <div class="player-card">
+        <div class="player-art" aria-hidden="true">♫</div>
+        <div class="player-main">
+          <p class="feature-kicker">TRANSMISIÓN ONLINE</p>
+          <h3>Escuchá la radio</h3>
+          <p class="muted">Reproducí o pausá la transmisión y ajustá el volumen.</p>
+          <audio id="reproductor1" preload="none">
+            <source src="https://stream.zeno.fm/76c6w5up8k8uv" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+          </audio>
+          <div class="player-controls">
+            <button class="btn btn-primary" id="play-radio" type="button">▶ Reproducir</button>
+            <button class="btn btn-secondary" id="pause-radio" type="button">Ⅱ Pausar</button>
+            <label class="volume-control" for="volumen-radio">Volumen <input id="volumen-radio" type="range" min="0" max="1" step="0.05" value="1"></label>
+          </div>
+          <p class="player-status" id="estado-radio" role="status" aria-live="polite">Listo para reproducir</p>
+        </div>
       </div>
-
-      <a class="btn" href="radios/index.html">Ir a Radios</a>
-      <p class="note">
-        Agradecemos a Eduardo Petrini por ceder el código fuente del sitio Audiocanales para hoy contar con este recurso disponible para todos.
-      </p>
-    </section>
-
-    <section class="card">
-      <h3>Contacto</h3>
-      <div class="link-grid">
-        <a class="btn" href="https://api.whatsapp.com/send/?phone=5491121935737" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
-        <a class="btn" href="https://www.facebook.com/liguchi" target="_blank" rel="noopener noreferrer">Contactame en Facebook</a>
-        <a class="btn" href="https://www.twitter.com/liguchi" target="_blank" rel="noopener noreferrer">Seguime en Twitter</a>
-      </div>
+      <p class="note">Agradecemos a Eduardo Petrini por ceder el código fuente del sitio Audiocanales, que sirvió como punto de partida para este recurso.</p>
     </section>
   </main>
 
-  <footer>
-    Leonardo Iguchi &copy; <span id="anio-actual"></span>
+  <footer class="site-footer">
+    <p>Leonardo Iguchi © <span id="anio-actual"></span></p>
+    <a href="contacto.html">Contacto</a>
   </footer>
-
-  <script>
-    (function () {
-      var meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-      var diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-      var f = new Date();
-      document.getElementById("fecha-actual").textContent =
-        diasSemana[f.getDay()] + ", " + f.getDate() + " de " + meses[f.getMonth()] + " de " + f.getFullYear();
-      document.getElementById("anio-actual").textContent = f.getFullYear();
-    })();
-
-    var audio = document.getElementById("reproductor1");
-    var estadoEl = document.getElementById("estado-radio");
-    var volumenEl = document.getElementById("volumen-radio");
-
-    function updateVolumeDisplay() {
-      volumenEl.textContent = audio.muted ? "Silenciado" : Math.round(audio.volume * 100) + "%";
-    }
-
-    function playRadio() {
-      audio.play().then(function () {
-        estadoEl.textContent = "Reproduciendo";
-      }).catch(function () {
-        estadoEl.textContent = "Error al reproducir";
-      });
-    }
-
-    function pauseRadio() {
-      audio.pause();
-      estadoEl.textContent = "Pausado";
-    }
-
-    function changeVolume(delta) {
-      var next = Math.min(1, Math.max(0, audio.volume + delta));
-      audio.volume = next;
-      if (next > 0 && audio.muted) {
-        audio.muted = false;
-      }
-      updateVolumeDisplay();
-    }
-
-    function toggleMute(mute) {
-      audio.muted = mute;
-      updateVolumeDisplay();
-    }
-
-    updateVolumeDisplay();
-  </script>
 </body>
 </html>
